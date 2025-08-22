@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Haven - Online English Courses</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4e54c8;
+            --secondary: #8f94fb;
+            --accent: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+
+        body {
+            background: linear-gradient(to right, #fdfbfb, #ebedee);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ff5252;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(rgba(78, 84, 200, 0.8), rgba(143, 148, 251, 0.8)), url('https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--dark);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        /* Courses Section */
+        .courses {
+            padding: 80px 0;
+            background: linear-gradient(to right, #fdfbfb, #ebedee);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .course-img {
+            height: 200px;
+            background: linear-gradient(var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .course-content {
+            padding: 20px;
+        }
+
+        .course-content h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            color: #6c757d;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-card p {
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #495057;
+            color: white;
+            transition: background 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.5);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128c7e;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6c757d;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            padding: 40px 0;
+        }
+
+        .dashboard-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .dashboard-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .dashboard-tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .dashboard-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .user-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .info-card h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* Admin Panel Styles */
+        .admin-panel {
+            display: none;
+            padding: 40px 0;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .admin-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .admin-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-card ul {
+            list-style: none;
+        }
+
+        .admin-card ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Payment Section */
+        .payment-methods {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .payment-method {
+            flex: 1;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method.selected {
+            border-color: var(--primary);
+            background: rgba(78, 84, 200, 0.1);
+        }
+
+        .payment-method i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+
+            .payment-methods {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>English Haven</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-home">Home</a></li>
+                        <li><a href="#" class="nav-courses">Courses</a></li>
+                        <li><a href="#" class="nav-about">About Us</a></li>
+                        <li><a href="#" class="nav-contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" id="loginBtn">Login</button>
+                    <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+                    <button class="btn btn-primary" id="logoutBtn" style="display: none;">Logout</button>
+                    <button class="btn btn-outline" id="adminBtn" style="display: none;">Admin Panel</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h2>Learn English Online with Expert Teachers</h2>
+                <p>Join our interactive courses and improve your English skills from the comfort of your home. 100% online classes with certified instructors.</p>
+                <button class="btn btn-primary" id="exploreCoursesBtn">Explore Courses</button>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose English Haven?</h2>
+                    <p>We provide the best online English learning experience with a comprehensive curriculum and personalized attention.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h3>Expert Teachers</h3>
+                        <p>Our instructors are certified and have years of experience teaching English online.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-laptop"></i>
+                        <h3>Interactive Classes</h3>
+                        <p>Engage in live sessions with interactive activities and real-time feedback.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-certificate"></i>
+                        <h3>Certification</h3>
+                        <p>Receive a certificate upon completion that you can share with employers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section class="courses">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Popular Courses</h2>
+                    <p>Choose from a variety of courses designed to meet your specific English learning needs.</p>
+                </div>
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-img">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="course-content">
+                            <h3>Beginner English</h3>
+                            <p>Start your English journey with basic grammar, vocabulary, and conversation skills.</p>
+                            <div class="course-meta">
+                                <span><i class="fas fa-clock"></i> 3 months</span>
+                                <span><i class="fas fa-users"></i> 20 students</span>
+                            </div>
+                            <button class="btn btn-primary enroll-btn" data-course="Beginner English">Enroll Now</button>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-img">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="course-content">
+                            <h3>Business English</h3>
+                            <p>Improve your professional communication skills for the workplace.</p>
+                            <div class="course-meta">
+                                <span><i class="fas fa-clock"></i> 4 months</span>
+                                <span><i class="fas fa-users"></i> 15 students</span>
+                            </div>
+                            <button class="btn btn-primary enroll-btn" data-course="Business English">Enroll Now</button>
+                        </div>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-img">
+                            <i class="fas fa-pen-fancy"></i>
+                        </div>
+                        <div class="course-content">
+                            <h3>IELTS Preparation</h3>
+                            <p>Comprehensive preparation for the IELTS exam with practice tests and strategies.</p>
+                            <div class="course-meta">
+                                <span><i class="fas fa-clock"></i> 3 months</span>
+                                <span><i class="fas fa-users"></i> 10 students</span>
+                            </div>
+                            <button class="btn btn-primary enroll-btn" data-course="IELTS Preparation">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-title">
+                    <h2>What Our Students Say</h2>
+                    <p>Read about the experiences of our students who have transformed their English skills with us.</p>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p>"The teachers at English Haven are amazing! My confidence in speaking English has improved so much in just a few weeks."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">A</div>
+                            <div>
+                                <h4>Ahmed Khan</h4>
+                                <p>Business English Student</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"I passed my IELTS exam with a band score of 8.0 thanks to the excellent preparation course at English Haven."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">S</div>
+                            <div>
+                                <h4>Sara Ali</h4>
+                                <p>IELTS Student</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"The interactive classes and small group sizes make learning enjoyable and effective. Highly recommended!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">M</div>
+                            <div>
+                                <h4>Maria Ahmed</h4>
+                                <p>Beginner English Student</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Student Dashboard -->
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <h2 class="section-title">Student Dashboard</h2>
+            <div class="dashboard-tabs">
+                <div class="dashboard-tab active" data-tab="overview">Overview</div>
+                <div class="dashboard-tab" data-tab="courses">My Courses</div>
+                <div class="dashboard-tab" data-tab="attendance">Attendance</div>
+                <div class="dashboard-tab" data-tab="quiz">Quizzes</div>
+                <div class="dashboard-tab" data-tab="payments">Payments</div>
+            </div>
+            <div class="dashboard-content">
+                <div class="user-info">
+                    <div class="info-card">
+                        <h3>Student Information</h3>
+                        <p><strong>Name:</strong> <span id="student-name">John Doe</span></p>
+                        <p><strong>Email:</strong> <span id="student-email">john@example.com</span></p>
+                        <p><strong>Course:</strong> <span id="student-course">Beginner English</span></p>
+                        <p><strong>Batch:</strong> <span id="student-batch">Batch A (Morning)</span></p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Attendance Status</h3>
+                        <p><strong>Today:</strong> <span class="text-success">Present</span></p>
+                        <p><strong>This Month:</strong> 85%</p>
+                        <p><strong>Last Quiz Score:</strong> 92%</p>
+                        <p><strong>Payment Status:</strong> <span class="text-success">Paid</span></p>
+                    </div>
+                </div>
+                
+                <div id="tab-content">
+                    <!-- Content will be loaded dynamically based on selected tab -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section class="admin-panel" id="adminPanel">
+        <div class="container">
+            <h2 class="section-title">Admin Panel</h2>
+            <div class="admin-grid">
+                <div class="admin-card">
+                    <h3><i class="fas fa-users"></i> User Management</h3>
+                    <p>Manage all users and their permissions</p>
+                    <ul>
+                        <li>Total Users: 125</li>
+                        <li>Active Students: 98</li>
+                        <li>New this month: 12</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">Manage Users</button>
+                </div>
+                <div class="admin-card">
+                    <h3><i class="fas fa-book"></i> Course Management</h3>
+                    <p>Create and manage courses</p>
+                    <ul>
+                        <li>Total Courses: 5</li>
+                        <li>Most Popular: IELTS Preparation</li>
+                        <li>Enrollments: 45</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">Manage Courses</button>
+                </div>
+                <div class="admin-card">
+                    <h3><i class="fas fa-tasks"></i> Quiz Management</h3>
+                    <p>Create and manage quizzes</p>
+                    <ul>
+                        <li>Total Quizzes: 24</li>
+                        <li>Active Attempts: 56</li>
+                        <li>Average Score: 78%</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">Manage Quizzes</button>
+                </div>
+            </div>
+            
+            <div class="admin-card">
+                <h3><i class="fas fa-money-bill-wave"></i> Payment Management</h3>
+                <p>View and confirm student payments</p>
+                <div class="dashboard-content">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid #eee;">
+                                <th style="text-align: left; padding: 10px;">Student</th>
+                                <th style="text-align: left; padding: 10px;">Course</th>
+                                <th style="text-align: left; padding: 10px;">Amount</th>
+                                <th style="text-align: left; padding: 10px;">Status</th>
+                                <th style="text-align: left; padding: 10px;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 10px;">Ahmed Khan</td>
+                                <td style="padding: 10px;">Business English</td>
+                                <td style="padding: 10px;">₨5,000</td>
+                                <td style="padding: 10px;"><span class="text-success">Paid</span></td>
+                                <td style="padding: 10px;"><button class="btn btn-primary">View Proof</button></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 10px;">Sara Ali</td>
+                                <td style="padding: 10px;">IELTS Preparation</td>
+                                <td style="padding: 10px;">₨7,000</td>
+                                <td style="padding: 10px;"><span class="text-warning">Pending</span></td>
+                                <td style="padding: 10px;"><button class="btn btn-primary">Verify</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>English Haven</h3>
+                    <p>Providing quality online English education since 2023. Our mission is to make English learning accessible to everyone.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Courses</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@englishhaven.com</li>
+                        <li><i class="fas fa-phone"></i> +92 322 2694045</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 English Haven. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/923222694045" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px;">
+                Don't have an account? <a href="#" onclick="closeModal('loginModal'); openModal('signupModal');" style="color: var(--primary);">Sign Up</a>
+            </p>
+            <div style="text-align: center; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px;">
+                <p style="margin: 0; font-size: 14px;">Demo Admin Login: <strong>admin@englishhaven.com</strong> / Password: <strong>admin123</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('signupModal')">&times;</span>
+            <h2>Create an Account</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-age">Age</label>
+                    <input type="number" id="signup-age" placeholder="Enter your age" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign Up</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px;">
+                Already have an account? <a href="#" onclick="closeModal('signupModal'); openModal('loginModal');" style="color: var(--primary);">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Enrollment Modal -->
+    <div class="modal" id="enrollModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('enrollModal')">&times;</span>
+            <h2>Enroll in <span id="selected-course">Course</span></h2>
+            <form id="enrollForm">
+                <div class="form-group">
+                    <label for="enroll-batch">Select Batch</label>
+                    <select id="enroll-batch" required>
+                        <option value="">Select a batch</option>
+                        <option value="batch-a">Batch A (9:00 AM - 11:00 AM)</option>
+                        <option value="batch-b">Batch B (2:00 PM - 4:00 PM)</option>
+                        <option value="batch-c">Batch C (6:00 PM - 8:00 PM)</option>
+                    </select>
+                </div>
+                
+                <h3 style="margin: 20px 0 10px;">Select Payment Method</h3>
+                <div class="payment-methods">
+                    <div class="payment-method" data-method="easypaisa">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h4>EasyPaisa</h4>
+                        <p>0312-3456789</p>
+                    </div>
+                    <div class="payment-method" data-method="meezan">
+                        <i class="fas fa-university"></i>
+                        <h4>Meezan Bank</h4>
+                        <p>Account # 1234567890</p>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="payment-proof">Upload Payment Screenshot</label>
+                    <input type="file" id="payment-proof" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Complete Enrollment</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Current user state
+        let currentUser = null;
+        let isAdmin = false;
+
+        // DOM Elements
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const adminBtn = document.getElementById('adminBtn');
+        const exploreCoursesBtn = document.getElementById('exploreCoursesBtn');
+        const mainContent = document.getElementById('mainContent');
+        const dashboard = document.getElementById('dashboard');
+        const adminPanel = document.getElementById('adminPanel');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const enrollForm = document.getElementById('enrollForm');
+        const enrollButtons = document.querySelectorAll('.enroll-btn');
+        const paymentMethods = document.querySelectorAll('.payment-method');
+
+        // Event Listeners
+        loginBtn.addEventListener('click', () => openModal('loginModal'));
+        signupBtn.addEventListener('click', () => openModal('signupModal'));
+        logoutBtn.addEventListener('click', handleLogout);
+        adminBtn.addEventListener('click', toggleAdminPanel);
+        exploreCoursesBtn.addEventListener('click', () => {
+            document.querySelector('.nav-courses').click();
+        });
+
+        loginForm.addEventListener('submit', handleLogin);
+        signupForm.addEventListener('submit', handleSignup);
+        enrollForm.addEventListener('submit', handleEnrollment);
+
+        enrollButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const course = btn.getAttribute('data-course');
+                document.getElementById('selected-course').textContent = course;
+                openModal('enrollModal');
+            });
+        });
+
+        paymentMethods.forEach(method => {
+            method.addEventListener('click', () => {
+                paymentMethods.forEach(m => m.classList.remove('selected'));
+                method.classList.add('selected');
+            });
+        });
+
+        // Tab functionality for dashboard
+        const tabs = document.querySelectorAll('.dashboard-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                loadTabContent(tab.getAttribute('data-tab'));
+            });
+        });
+
+        // Modal functionality
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Form Handlers
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Demo authentication
+            if (email === 'admin@englishhaven.com' && password === 'admin123') {
+                currentUser = { name: 'Admin User', email: email, isAdmin: true };
+                isAdmin = true;
+                alert('Admin login successful!');
+            } else {
+                currentUser = { name: 'Demo User', email: email, isAdmin: false };
+                isAdmin = false;
+                alert('Login successful!');
+            }
+            
+            updateUIAfterAuth();
+            closeModal('loginModal');
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const age = document.getElementById('signup-age').value;
+            
+            currentUser = { name, email, age, isAdmin: false };
+            isAdmin = false;
+            
+            alert('Account created successfully! You are now logged in.');
+            updateUIAfterAuth();
+            closeModal('signupModal');
+        }
+
+        function handleEnrollment(e) {
+            e.preventDefault();
+            const batch = document.getElementById('enroll-batch').value;
+            const course = document.getElementById('selected-course').textContent;
+            
+            alert(`Enrollment successful for ${course} (${batch})! Payment is being verified.`);
+            closeModal('enrollModal');
+            
+            // Update student info
+            document.getElementById('student-name').textContent = currentUser.name;
+            document.getElementById('student-email').textContent = currentUser.email;
+            document.getElementById('student-course').textContent = course;
+            document.getElementById('student-batch').textContent = document.getElementById('enroll-batch').options[document.getElementById('enroll-batch').selectedIndex].text;
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            isAdmin = false;
+            alert('You have been logged out.');
+            updateUIAfterAuth();
+        }
+
+        function toggleAdminPanel() {
+            if (adminPanel.style.display === 'block') {
+                adminPanel.style.display = 'none';
+                dashboard.style.display = 'block';
+            } else {
+                adminPanel.style.display = 'block';
+                dashboard.style.display = 'none';
+            }
+        }
+
+        function updateUIAfterAuth() {
+            if (currentUser) {
+                loginBtn.style.display = 'none';
+                signupBtn.style.display = 'none';
+                logoutBtn.style.display = 'block';
+                
+                if (currentUser.isAdmin) {
+                    adminBtn.style.display = 'block';
+                    adminPanel.style.display = 'block';
+                    dashboard.style.display = 'none';
+                    mainContent.style.display = 'none';
+                } else {
+                    adminBtn.style.display = 'none';
+                    adminPanel.style.display = 'none';
+                    dashboard.style.display = 'block';
+                    mainContent.style.display = 'none';
+                    
+                    // Load initial tab content
+                    loadTabContent('overview');
+                }
+            } else {
+                loginBtn.style.display = 'block';
+                signupBtn.style.display = 'block';
+                logoutBtn.style.display = 'none';
+                adminBtn.style.display = 'none';
+                adminPanel.style.display = 'none';
+                dashboard.style.display = 'none';
+                mainContent.style.display = 'block';
+            }
+        }
+
+        function loadTabContent(tabName) {
+            const tabContent = document.getElementById('tab-content');
+            let content = '';
+            
+            switch(tabName) {
+                case 'overview':
+                    content = `
+                        <h3>Overview</h3>
+                        <p>Welcome to your student dashboard! Here you can manage your courses, track attendance, take quizzes, and view payment status.</p>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                            <div style="background: #e8f5e9; padding: 15px; border-radius: 10px; text-align: center;">
+                                <h4>Courses</h4>
+                                <p style="font-size: 2rem; color: var(--success);">2</p>
+                            </div>
+                            <div style="background: #e3f2fd; padding: 15px; border-radius: 10px; text-align: center;">
+                                <h4>Attendance</h4>
+                                <p style="font-size: 2rem; color: var(--primary);">85%</p>
+                            </div>
+                            <div style="background: #fff8e1; padding: 15px; border-radius: 10px; text-align: center;">
+                                <h4>Quizzes</h4>
+                                <p style="font-size: 2rem; color: var(--warning);">5</p>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'courses':
+                    content = `
+                        <h3>My Courses</h3>
+                        <div style="margin-top: 20px;">
+                            <div style="background: white; border-radius: 10px; padding: 20px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                                <h4>Beginner English</h4>
+                                <p>Batch: Batch A (Morning)</p>
+                                <p>Progress: <progress value="65" max="100"></progress> 65%</p>
+                                <button class="btn btn-primary">Continue Learning</button>
+                            </div>
+                            <div style="background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                                <h4>IELTS Preparation</h4>
+                                <p>Batch: Batch C (Evening)</p>
+                                <p>Progress: <progress value="30" max="100"></progress> 30%</p>
+                                <button class="btn btn-primary">Continue Learning</button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'attendance':
+                    content = `
+                        <h3>Attendance Record</h3>
+                        <div style="margin-top: 20px;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="border-bottom: 2px solid #eee;">
+                                        <th style="text-align: left; padding: 10px;">Date</th>
+                                        <th style="text-align: left; padding: 10px;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid #eee;">
+                                        <td style="padding: 10px;">Monday, Oct 16</td>
+                                        <td style="padding: 10px;"><span class="text-success">Present</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid #eee;">
+                                        <td style="padding: 10px;">Wednesday, Oct 18</td>
+                                        <td style="padding: 10px;"><span class="text-success">Present</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid #eee;">
+                                        <td style="padding: 10px;">Friday, Oct 20</td>
+                                        <td style="padding: 10px;"><span class="text-danger">Absent</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                    break;
+                case 'quiz':
+                    content = `
+                        <h3>Quizzes</h3>
+                        <div style="margin-top: 20px;">
+                            <div style="background: white; border-radius: 10px; padding: 20px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                                <h4>Grammar Test #1</h4>
+                                <p>Status: Completed</p>
+                                <p>Score: 92%</p>
+                                <p>Attempts: 1/3</p>
+                            </div>
+                            <div style="background: white; border-radius: 10px; padding: 20px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                                <h4>Vocabulary Test #2</h4>
+                                <p>Status: In Progress</p>
+                                <p>Attempts: 2/3</p>
+                                <button class="btn btn-primary">Continue Quiz</button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'payments':
+                    content = `
+                        <h3>Payment History</h3>
+                        <div style="margin-top: 20px;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="border-bottom: 2px solid #eee;">
+                                        <th style="text-align: left; padding: 10px;">Date</th>
+                                        <th style="text-align: left; padding: 10px;">Description</th>
+                                        <th style="text-align: left; padding: 10px;">Amount</th>
+                                        <th style="text-align: left; padding: 10px;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid #eee;">
+                                        <td style="padding: 10px;">Oct 15, 2023</td>
+                                        <td style="padding: 10px;">Enrollment Fee - Beginner English</td>
+                                        <td style="padding: 10px;">₨5,000</td>
+                                        <td style="padding: 10px;"><span class="text-success">Paid</span></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid #eee;">
+                                        <td style="padding: 10px;">Nov 15, 2023</td>
+                                        <td style="padding: 10px;">Monthly Fee - Beginner English</td>
+                                        <td style="padding: 10px;">₨5,000</td>
+                                        <td style="padding: 10px;"><span class="text-warning">Pending</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            tabContent.innerHTML = content;
+        }
+
+        // Initialize the page
+        updateUIAfterAuth();
+    </script>
+</body>
+</html>
